@@ -24,7 +24,7 @@
                     <!-- Tajuk Borang -->
                     <h3 class="text-center mb-4">Borang Permohonan Kerja</h3>
 
-                    <!-- Borang Permohonan -->
+                    <!-- Borang Permohonan (Semua input dilengkapi atribut required) -->
                     <form action="proses.php" method="POST">
                         <div class="mb-3">
                             <label for="nama" class="form-label">Nama Penuh</label>
@@ -65,11 +65,11 @@
                                 <label class="form-check-label" for="spm">SPM</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="kelulusan" id="diploma" value="Diploma" <?= ($kelulusan === 'Diploma') ? 'checked' : '' ?>>
+                                <input class="form-check-input" type="radio" name="kelulusan" id="diploma" value="Diploma" <?= ($kelulusan === 'Diploma') ? 'checked' : '' ?> required>
                                 <label class="form-check-label" for="diploma">Diploma</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="kelulusan" id="ijazah" value="Ijazah Sarjana Muda" <?= ($kelulusan === 'Ijazah Sarjana Muda') ? 'checked' : '' ?>>
+                                <input class="form-check-input" type="radio" name="kelulusan" id="ijazah" value="Ijazah Sarjana Muda" <?= ($kelulusan === 'Ijazah Sarjana Muda') ? 'checked' : '' ?> required>
                                 <label class="form-check-label" for="ijazah">Ijazah Sarjana Muda</label>
                             </div>
                         </div>
