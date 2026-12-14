@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Borang Permohonan Kerja</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -24,10 +24,10 @@
                     <!-- Tajuk Borang -->
                     <h3 class="text-center mb-4">Borang Permohonan Kerja</h3>
 
-                    <!-- Borang Permohonan (Tanpa required supaya validasi PHP berfungsi) -->
+                    <!-- Borang Permohonan -->
                     <form action="proses.php" method="POST">
                         <div class="mb-3">
-                            <label for="nama" class="form-label">Nama Penuh</label>
+                            <label for="nama" class="form-label">Nama Penuh <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="nama" name="nama" value="<?= htmlspecialchars($nama) ?>">
                             <?php if (!empty($errors['nama'])): ?>
                                 <div class="text-danger small mt-1"><?= $errors['nama'] ?></div>
@@ -35,7 +35,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="no_kp" class="form-label">No. Kad Pengenalan</label>
+                            <label for="no_kp" class="form-label">No. Kad Pengenalan <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="no_kp" name="no_kp" placeholder="Contoh: 990101-09-5123" value="<?= htmlspecialchars($no_kp) ?>">
                             <?php if (!empty($errors['no_kp'])): ?>
                                 <div class="text-danger small mt-1"><?= $errors['no_kp'] ?></div>
@@ -43,7 +43,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="no_telefon" class="form-label">No. Telefon</label>
+                            <label for="no_telefon" class="form-label">No. Telefon <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="no_telefon" name="no_telefon" placeholder="Contoh: 012-3456789" value="<?= htmlspecialchars($no_telefon) ?>">
                             <?php if (!empty($errors['no_telefon'])): ?>
                                 <div class="text-danger small mt-1"><?= $errors['no_telefon'] ?></div>
@@ -51,7 +51,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="emel" class="form-label">Alamat E-mel</label>
+                            <label for="emel" class="form-label">Alamat E-mel <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="emel" name="emel" value="<?= htmlspecialchars($emel) ?>">
                             <?php if (!empty($errors['emel'])): ?>
                                 <div class="text-danger small mt-1"><?= $errors['emel'] ?></div>
@@ -59,7 +59,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="jawatan" class="form-label">Jawatan Dipohon</label>
+                            <label for="jawatan" class="form-label">Jawatan Dipohon <span class="text-danger">*</span></label>
                             <select class="form-select" id="jawatan" name="jawatan">
                                 <option value="">-- Sila Pilih Jawatan --</option>
                                 <option value="Pembangun Web (Web Developer)" <?= ($jawatan === 'Pembangun Web (Web Developer)') ? 'selected' : '' ?>>Pembangun Web (Web Developer)</option>
@@ -74,7 +74,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label d-block">Kelulusan Akademik Tertinggi</label>
+                            <label class="form-label d-block">Kelulusan Akademik Tertinggi <span class="text-danger">*</span></label>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="kelulusan" id="spm" value="SPM" <?= ($kelulusan === 'SPM') ? 'checked' : '' ?>>
                                 <label class="form-check-label" for="spm">SPM</label>
@@ -93,7 +93,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="alamat" class="form-label">Alamat Surat-Menyurat</label>
+                            <label for="alamat" class="form-label">Alamat Surat-Menyurat <span class="text-danger">*</span></label>
                             <textarea class="form-control" id="alamat" name="alamat" rows="3"><?= htmlspecialchars($alamat) ?></textarea>
                             <?php if (!empty($errors['alamat'])): ?>
                                 <div class="text-danger small mt-1"><?= $errors['alamat'] ?></div>
