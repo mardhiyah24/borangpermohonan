@@ -3,13 +3,48 @@ ini_set('session.cookie_lifetime', 0);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama       = $_POST['nama']       ?? '';
-    $no_kp      = $_POST['no_kp']      ?? '';
-    $no_telefon = $_POST['no_telefon'] ?? '';
-    $emel       = $_POST['emel']       ?? '';
-    $jawatan    = $_POST['jawatan']    ?? '';
-    $kelulusan  = $_POST['kelulusan']  ?? '';
-    $alamat     = $_POST['alamat']     ?? '';
+    $nama       = trim($_POST['nama']       ?? '');
+    $no_kp      = trim($_POST['no_kp']      ?? '');
+    $no_telefon = trim($_POST['no_telefon'] ?? '');
+    $emel       = trim($_POST['emel']       ?? '');
+    $jawatan    = trim($_POST['jawatan']    ?? '');
+    $kelulusan  = trim($_POST['kelulusan']  ?? '');
+    $alamat     = trim($_POST['alamat']     ?? '');
+
+    // Validasi PHP untuk setiap input
+    $errors = [];
+
+    if ($nama === '') {
+        $errors['nama'] = 'Nama penuh wajib diisi.';
+    }
+    if ($no_kp === '') {
+        $errors['no_kp'] = 'No. Kad Pengenalan wajib diisi.';
+    }
+    if ($no_telefon === '') {
+        $errors['no_telefon'] = 'No. Telefon wajib diisi.';
+    }
+    if ($emel === '') {
+        $errors['emel'] = 'Alamat e-mel wajib diisi.';
+    } elseif (!filter_var($emel, FILTER_VALIDATE_EMAIL)) {
+        $errors['emel'] = 'Format alamat e-mel tidak sah.';
+    }
+    if ($jawatan === '') {
+        $errors['jawatan'] = 'Sila pilih jawatan yang dipohon.';
+    }
+    if ($kelulusan === '') {
+        $errors['kelulusan'] = 'Sila pilih kelulusan akademik tertinggi.';
+    }
+    if ($alamat === '') {
+        $errors['alamat'] = 'Alamat surat-menyurat wajib diisi.';
+    }
+
+    // Jika ada error, simpan mesej error & balik ke index.php
+    if (!empty($errors)) {
+        $_SESSION['errors'] = $errors;
+        $_SESSION['old']    = $_POST;
+        header("Location: index.php");
+        exit();
+    }
 
     // 1. Simpan dalam SESSION
     $_SESSION['nama']       = $nama;
@@ -20,8 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['kelulusan']  = $kelulusan;
     $_SESSION['alamat']     = $alamat;
 
-    // 2. Simpan dalam COOKIES (Dipendekkan kepada 1 minit = 60 saat)
-    $masa_tamat = time() + 60;
+    // 2. Simpan dalam COOKIES (Set masa tamat = 10 minit / 600 saat)
+    $masa_tamat = time() + 600;
     setcookie('nama',       $nama,       $masa_tamat, "/");
     setcookie('no_kp',      $no_kp,      $masa_tamat, "/");
     setcookie('no_telefon', $no_telefon, $masa_tamat, "/");

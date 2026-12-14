@@ -2,7 +2,6 @@
 ini_set('session.cookie_lifetime', 0);
 session_start();
 
-// Semak sumber data apabila salah satu daripada 3 butang diklik (lalai: kosong)
 $sumber = $_GET['sumber'] ?? '';
 
 $nama       = '';
@@ -13,7 +12,20 @@ $jawatan    = '';
 $kelulusan  = '';
 $alamat     = '';
 
-if ($sumber === 'session') {
+// Ambil mesej error & input lama jika validasi PHP gagal
+$errors = $_SESSION['errors'] ?? [];
+$old    = $_SESSION['old']    ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+
+if (!empty($old)) {
+    $nama       = $old['nama']       ?? '';
+    $no_kp      = $old['no_kp']      ?? '';
+    $no_telefon = $old['no_telefon'] ?? '';
+    $emel       = $old['emel']       ?? '';
+    $jawatan    = $old['jawatan']    ?? '';
+    $kelulusan  = $old['kelulusan']  ?? '';
+    $alamat     = $old['alamat']     ?? '';
+} elseif ($sumber === 'session') {
     $nama       = $_SESSION['nama']       ?? '';
     $no_kp      = $_SESSION['no_kp']      ?? '';
     $no_telefon = $_SESSION['no_telefon'] ?? '';

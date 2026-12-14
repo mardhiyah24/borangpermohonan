@@ -24,26 +24,38 @@
                     <!-- Tajuk Borang -->
                     <h3 class="text-center mb-4">Borang Permohonan Kerja</h3>
 
-                    <!-- Borang Permohonan (Semua input dilengkapi atribut required) -->
+                    <!-- Borang Permohonan -->
                     <form action="proses.php" method="POST">
                         <div class="mb-3">
                             <label for="nama" class="form-label">Nama Penuh</label>
                             <input type="text" class="form-control" id="nama" name="nama" value="<?= htmlspecialchars($nama) ?>" required>
+                            <?php if (!empty($errors['nama'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['nama'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
                             <label for="no_kp" class="form-label">No. Kad Pengenalan</label>
                             <input type="text" class="form-control" id="no_kp" name="no_kp" placeholder="Contoh: 990101-09-5123" value="<?= htmlspecialchars($no_kp) ?>" required>
+                            <?php if (!empty($errors['no_kp'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['no_kp'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
                             <label for="no_telefon" class="form-label">No. Telefon</label>
                             <input type="text" class="form-control" id="no_telefon" name="no_telefon" placeholder="Contoh: 012-3456789" value="<?= htmlspecialchars($no_telefon) ?>" required>
+                            <?php if (!empty($errors['no_telefon'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['no_telefon'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
                             <label for="emel" class="form-label">Alamat E-mel</label>
                             <input type="email" class="form-control" id="emel" name="emel" value="<?= htmlspecialchars($emel) ?>" required>
+                            <?php if (!empty($errors['emel'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['emel'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
@@ -56,6 +68,9 @@
                                 <option value="Kerani Pentadbiran" <?= ($jawatan === 'Kerani Pentadbiran') ? 'selected' : '' ?>>Kerani Pentadbiran</option>
                                 <option value="Eksekutif Pemasaran" <?= ($jawatan === 'Eksekutif Pemasaran') ? 'selected' : '' ?>>Eksekutif Pemasaran</option>
                             </select>
+                            <?php if (!empty($errors['jawatan'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['jawatan'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
@@ -72,11 +87,17 @@
                                 <input class="form-check-input" type="radio" name="kelulusan" id="ijazah" value="Ijazah Sarjana Muda" <?= ($kelulusan === 'Ijazah Sarjana Muda') ? 'checked' : '' ?> required>
                                 <label class="form-check-label" for="ijazah">Ijazah Sarjana Muda</label>
                             </div>
+                            <?php if (!empty($errors['kelulusan'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['kelulusan'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="mb-3">
                             <label for="alamat" class="form-label">Alamat Surat-Menyurat</label>
                             <textarea class="form-control" id="alamat" name="alamat" rows="3" required><?= htmlspecialchars($alamat) ?></textarea>
+                            <?php if (!empty($errors['alamat'])): ?>
+                                <div class="text-danger small mt-1"><?= $errors['alamat'] ?></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="d-grid mt-4">
